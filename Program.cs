@@ -228,7 +228,12 @@ while (true)
         _ = Task.Run(async () => { await Task.Delay(2000); appRef.Lifetime.StopApplication(); });
     }
 
-    var builder = WebApplication.CreateBuilder(args);
+    var opciones = new WebApplicationOptions
+    {
+        Args = args,
+        ContentRootPath = AppContext.BaseDirectory
+    };
+    var builder = WebApplication.CreateBuilder(opciones);
     builder.WebHost.UseUrls("http://0.0.0.0:8081");
     builder.Logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Warning);
     var app = builder.Build();
@@ -375,6 +380,17 @@ while (true)
     Console.WriteLine("  SERVIDOR ACTIVO  ->  puerto 8081");
     Console.WriteLine($"  Backup           ->  {backupPath}");
     Console.WriteLine("========================================");
+
+    if (modoRestaurar)
+    {
+        Console.WriteLine("\n[+] Servidor ADMS escuchando en el puerto 8081.");
+        Console.WriteLine("[+] Esperando a que el reloj ZKTeco se conecte para inyectar los datos...");
+    }
+    else
+    {
+        Console.WriteLine("\n[+] Servidor ADMS escuchando en el puerto 8081.");
+        Console.WriteLine("[+] Esperando a que el reloj ZKTeco se conecte y envíe la data...");
+    }
     Console.ResetColor();
 
     app.Run();

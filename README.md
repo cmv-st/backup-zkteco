@@ -51,7 +51,7 @@ New-NetFirewallRule -DisplayName "ZKTeco ADMS Backup Port" -Direction Inbound -L
 Para que el reloj hable con el sistema en modo "Obtener" o "Restaurar", debes configurar el ADMS (Cloud Server) hacia la IP (IPv4) del PC que ejecuta este programa.
 
 1. **Averigua la IP de tu PC:** En la consola, ejecuta `ipconfig` y busca la **Dirección IPv4** (ej: `192.168.1.50`). *Sugerencia: PC y reloj deben estar en la misma red.*
-2. **Entra al Menú del Reloj:** Presiona `M/OK` (usa huella de admin si la pide).
+2. **Entra al Menú del Reloj:** Presione el boton de menu (usa huella de admin si la pide).
 3. **Ve a Red o Comunicación:** Generalmente llamado `Comm.` o `Red`.
 4. **Configuración de Servidor en la Nube / ADMS:**
    - **Dirección del Servidor:** Ingresa la IP de tu PC (ej: `192.168.1.50`).
